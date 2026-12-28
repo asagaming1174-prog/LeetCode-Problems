@@ -1,0 +1,37 @@
+#Valid Parenthesis - Easy
+#Time Complexity: O(n)
+#Space Complexity: O(n)
+#Single-pass stack approach
+class Solution:
+    def isValid(self, s: str) -> bool:
+        pairs = [("(", ")"), ("{", "}"), ("[", "]")]
+        if not (len(s) % 2 == 0): 
+            return False
+        elif len(s) ==2: 
+            for k in range(len(pairs)):
+                r, l = pairs[k]
+                if s[0] == r and s[1] == l: 
+                    return True
+            return False 
+        else: 
+            temp = []
+            for i in range(len(s)):
+                if len(temp) == 0: 
+                    if s[i] in (")" , "}" , "]"): 
+                        return False
+                    else: 
+                        temp.append(s[i])
+                        continue
+                if s[i] in (")" , "}" , "]"):
+                    recent = temp.pop() 
+                    if recent in ("(" , "{" , "["):
+                        for j in range(len(pairs)):
+                            r, l = pairs[j]
+                            if s[i] == l and recent == r: 
+                                break 
+                            if j == len(pairs)-1: 
+                                return False
+                    else: return False  
+                else: temp.append(s[i])
+            return len(temp)== 0    
+            
