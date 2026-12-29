@@ -1,0 +1,15 @@
+#Plus One - Easy
+#Time Complexity: O(n)
+#Space Complexity: O(m) 
+#Math digit accumulation + string conversion approach
+class Solution:
+    def plusOne(self, digits: list[int]) -> list[int]:
+        initial = 0
+        result = []
+        for i in digits: 
+            initial = initial * 10 + i
+        string = str(initial + 1)
+        for i in range(len(string)):
+            result.append(int(string[i]))
+        return result
+
